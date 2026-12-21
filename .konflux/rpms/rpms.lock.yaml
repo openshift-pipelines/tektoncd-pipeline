@@ -648,34 +648,6 @@ arches:
     name: expat
     evr: 2.5.0-9.el9_9.11
     sourcerpm: expat-2.5.0-9.el9_9.11.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 1814508
-    checksum: sha256:445612591512193e249926fb708ec3bf2722a7336cb7c72ee965377fdb9c422d
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 311948
-    checksum: sha256:d6a01b71f6a6f083ccdfb1f9a113f3be497906f903d92feda68f25c368a72aca
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-langpack-en-2.34-290.el9_9.3.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 683662
-    checksum: sha256:8dc218597f278e4fa280083d2661934bdbbb7f4104a32c86f048234c91b76630
-    name: glibc-langpack-en
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 30197
-    checksum: sha256:5d311730027eb99f0d7bb1dd3b3f85ec5edccd74d636a95ec382170bbf6ab6c3
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/groff-base-1.22.4-10.el9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
     size: 1088949
@@ -821,13 +793,6 @@ arches:
     size: 1553315
     checksum: sha256:7f5d4a2e3b8d91698625f617d8d49d69e2fb18b8656ad02c712509af03833d5f
     name: openssl
-    evr: 1:3.5.10-1.el9_9
-    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 2303227
-    checksum: sha256:4763fa387a7193ffd151ab502ae4e3770a65c820f11a9e9bd8e4b4ff57a2d82c
-    name: openssl-libs
     evr: 1:3.5.10-1.el9_9
     sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/p/pam-1.5.1-29.el9.aarch64.rpm
@@ -1548,34 +1513,6 @@ arches:
     name: expat
     evr: 2.5.0-9.el9_9.11
     sourcerpm: expat-2.5.0-9.el9_9.11.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 2920981
-    checksum: sha256:cfb954e4b05aaf602a7286eb39bd777de034450489d55030467732b54294c602
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 338866
-    checksum: sha256:6dd5e769db4064bd6a9da9fc0ed69bda633902a61541d8b46c201c8974de6b73
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/glibc-langpack-en-2.34-290.el9_9.3.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 683554
-    checksum: sha256:dd9e86779411e8894fc003acbb94792f23072961a2039f346154f31b43a9cc6f
-    name: glibc-langpack-en
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 30217
-    checksum: sha256:a7bdd4ddfed3be2d45714170cae3a97eec1c3a64a00a1042198fd97fe33688f0
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/groff-base-1.22.4-10.el9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
     size: 1156956
@@ -1728,13 +1665,6 @@ arches:
     size: 1579692
     checksum: sha256:98cf73733f335541da335751e4a63b0fc2fe9b371add8f2642686b95e90a6754
     name: openssl
-    evr: 1:3.5.10-1.el9_9
-    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 2573204
-    checksum: sha256:b66e0c8e0c86dd691849757275297ac1da2e467703a8e07eba079d9bbd9a0498
-    name: openssl-libs
     evr: 1:3.5.10-1.el9_9
     sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/p/pam-1.5.1-29.el9.ppc64le.rpm
@@ -2462,34 +2392,6 @@ arches:
     name: expat
     evr: 2.5.0-9.el9_9.11
     sourcerpm: expat-2.5.0-9.el9_9.11.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 1791087
-    checksum: sha256:6a9a94d4b719060bb01b2e61b0ec357369480e803423050716e30e807d31f65d
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 325917
-    checksum: sha256:a2354dc6e6cc804544fee9576e62dbdb151f39cf6b328dcfe7fb433865683ee4
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/glibc-langpack-en-2.34-290.el9_9.3.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 634536
-    checksum: sha256:f2af04721e33dc2b468ce0f931a1ce3cd4c2cc0db1a720487d402b918c14373e
-    name: glibc-langpack-en
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 30201
-    checksum: sha256:3b3f893e6453dc67b51e2ff8db7b2c7840f981400b45941198bce5d6d83e7bc8
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/groff-base-1.22.4-10.el9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
     size: 1100747
@@ -2635,13 +2537,6 @@ arches:
     size: 1562176
     checksum: sha256:b049a76bb7125e0e6ad15ee8b7245405a88e8277e53e4cdaa6f94975370dac43
     name: openssl
-    evr: 1:3.5.10-1.el9_9
-    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 2059354
-    checksum: sha256:460afec71ed431abdd6c0d78b47af8baebeff5cd607b63654ccbeaa2b9cd9e71
-    name: openssl-libs
     evr: 1:3.5.10-1.el9_9
     sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/p/pam-1.5.1-29.el9.s390x.rpm
@@ -3355,34 +3250,6 @@ arches:
     name: expat
     evr: 2.5.0-9.el9_9.11
     sourcerpm: expat-2.5.0-9.el9_9.11.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 2084733
-    checksum: sha256:7a1fdc14257771728a76d39068126edf61b6a90629a773ec9c70797f78bc49fe
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 321266
-    checksum: sha256:f1c3fedce009101d9dd0d6bb089f97ed265033f442ce9df4abc91b14fe265f2a
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-langpack-en-2.34-290.el9_9.3.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 683601
-    checksum: sha256:6d3d43b0aba553ed8979cb1191f52d756d6369cd0cdcd7f117215bad3756fe92
-    name: glibc-langpack-en
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 30237
-    checksum: sha256:d5868dab8faf878b6596e7354510c220f9f6cb79b79ff795834d3ce0e1cbfc64
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/groff-base-1.22.4-10.el9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
     size: 1133828
@@ -3521,13 +3388,6 @@ arches:
     size: 1577067
     checksum: sha256:3c254ef9d90dfe1b0572b10a2338e0f6b5ae85fd6a916e6b6134d89abdb1d4a2
     name: openssl
-    evr: 1:3.5.10-1.el9_9
-    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 2442014
-    checksum: sha256:060d468c4132dd45abb1f56b61fce22269d094846938e85e6cc8f87f6f857596
-    name: openssl-libs
     evr: 1:3.5.10-1.el9_9
     sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/p/pam-1.5.1-29.el9.x86_64.rpm
