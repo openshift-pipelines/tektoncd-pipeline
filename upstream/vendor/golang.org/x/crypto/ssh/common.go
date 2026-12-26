@@ -251,22 +251,9 @@ type Algorithms struct {
 	PublicKeyAuths []string
 }
 
-// withMLDSAHostKeyAlgos returns algos with the ML-DSA certificate algorithms
-// after the other certificate algorithms, and the ML-DSA key algorithms last.
-func withMLDSAHostKeyAlgos(algos []string) []string {
-	i := slices.IndexFunc(algos, func(algo string) bool {
-		_, isCert := certKeyAlgoNames[algo]
-		return !isCert
-	})
-	if i < 0 {
-		i = len(algos)
-	}
-	return slices.Concat(algos[:i], mldsaCertAlgos, algos[i:], mldsaKeyAlgos)
-}
-
 func init() {
-	supportedHostKeyAlgos = withMLDSAHostKeyAlgos(supportedHostKeyAlgos)
-	defaultHostKeyAlgos = withMLDSAHostKeyAlgos(defaultHostKeyAlgos)
+	supportedHostKeyAlgos = slices.Concat(supportedHostKeyAlgos, mldsaCertAlgos, mldsaKeyAlgos)
+	defaultHostKeyAlgos = slices.Concat(defaultHostKeyAlgos, mldsaCertAlgos, mldsaKeyAlgos)
 	supportedPubKeyAuthAlgos = slices.Concat(supportedPubKeyAuthAlgos, mldsaKeyAlgos)
 	defaultPubKeyAuthAlgos = slices.Concat(defaultPubKeyAuthAlgos, mldsaKeyAlgos)
 
@@ -293,9 +280,9 @@ func hashFunc(format string) (crypto.Hash, error) {
 	case KeyAlgoED25519:
 		// KeyAlgoED25519 doesn't pre-hash.
 		return 0, nil
-	case KeyAlgoMLDSA44, KeyAlgoMLDSA65, KeyAlgoMLDSA87, KeyAlgoMLDSA44Ed25519:
-		// These algorithms sign the message directly. This case is not build
-		// tagged, availability is decided by mldsaKeyAlgos.
+	case KeyAlgoMLDSA44, KeyAlgoMLDSA65, KeyAlgoMLDSA87:
+		// ML-DSA doesn't pre-hash. This case is not build tagged, availability
+		// is decided by mldsaKeyAlgos.
 		return 0, nil
 	case KeyAlgoRSA:
 		if fips140.Enabled() {
@@ -368,20 +355,14 @@ func keyFormatForAlgorithm(sigAlgo string) string {
 		CertAlgoECDSA521v01,
 		CertAlgoSKECDSA256v01,
 		CertAlgoED25519v01,
-		CertAlgoSKED25519v01:
-		return sigAlgo
-	case KeyAlgoMLDSA44,
+		CertAlgoSKED25519v01,
+		KeyAlgoMLDSA44,
 		KeyAlgoMLDSA65,
 		KeyAlgoMLDSA87,
 		CertAlgoMLDSA44v01Go,
 		CertAlgoMLDSA65v01Go,
-		CertAlgoMLDSA87v01Go,
-		KeyAlgoMLDSA44Ed25519,
-		CertAlgoMLDSA44Ed25519:
-		if slices.Contains(mldsaKeyAlgos, sigAlgo) || slices.Contains(mldsaCertAlgos, sigAlgo) {
-			return sigAlgo
-		}
-		return ""
+		CertAlgoMLDSA87v01Go:
+		return sigAlgo
 	default:
 		return ""
 	}
