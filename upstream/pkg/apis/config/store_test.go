@@ -34,6 +34,7 @@ func TestStoreLoadWithContext(t *testing.T) {
 	eventsConfig := test.ConfigMapFromTestFile(t, "config-events")
 	tracingConfig := test.ConfigMapFromTestFile(t, "config-tracing")
 	waitExponentialBackoffConfig := test.ConfigMapFromTestFile(t, "config-wait-exponential-backoff")
+	artifactStorageConfig := test.ConfigMapFromTestFile(t, "config-artifact-storage")
 
 	expectedDefaults, _ := config.NewDefaultsFromConfigMap(defaultConfig)
 	expectedFeatures, _ := config.NewFeatureFlagsFromConfigMap(featuresConfig)
@@ -42,6 +43,7 @@ func TestStoreLoadWithContext(t *testing.T) {
 	expectedEventsConfig, _ := config.NewEventsFromConfigMap(eventsConfig)
 	expectedTracingConfig, _ := config.NewTracingFromConfigMap(tracingConfig)
 	expectedWaitExponentialBackoffConfig, _ := config.NewWaitExponentialBackoffFromConfigMap(waitExponentialBackoffConfig)
+	expectedArtifactStorageConfig, _ := config.NewArtifactStorageFromConfigMap(artifactStorageConfig)
 
 	expected := &config.Config{
 		Defaults:               expectedDefaults,
@@ -51,6 +53,7 @@ func TestStoreLoadWithContext(t *testing.T) {
 		Events:                 expectedEventsConfig,
 		Tracing:                expectedTracingConfig,
 		WaitExponentialBackoff: expectedWaitExponentialBackoffConfig,
+		ArtifactStorage:        expectedArtifactStorageConfig,
 	}
 
 	store := config.NewStore(logtesting.TestLogger(t))
@@ -61,6 +64,7 @@ func TestStoreLoadWithContext(t *testing.T) {
 	store.OnConfigChanged(eventsConfig)
 	store.OnConfigChanged(tracingConfig)
 	store.OnConfigChanged(waitExponentialBackoffConfig)
+	store.OnConfigChanged(artifactStorageConfig)
 
 	cfg := config.FromContext(store.ToContext(t.Context()))
 
@@ -78,6 +82,12 @@ func TestStoreLoadWithContext_Empty(t *testing.T) {
 		Events:                 config.DefaultEvents.DeepCopy(),
 		Tracing:                config.DefaultTracing.DeepCopy(),
 		WaitExponentialBackoff: config.DefaultWaitExponentialBackoff.DeepCopy(),
+		ArtifactStorage: &config.ArtifactStorage{
+			Backend:            config.DefaultBackend,
+			InlineThreshold:    config.DefaultInlineThreshold,
+			OCIAttachReferrers: true,
+			OCITagPattern:      config.DefaultTagPattern,
+		},
 	}
 
 	store := config.NewStore(logtesting.TestLogger(t))
@@ -86,5 +96,52 @@ func TestStoreLoadWithContext_Empty(t *testing.T) {
 
 	if d := cmp.Diff(want, got); d != "" {
 		t.Errorf("Unexpected config %s", diff.PrintWantGot(d))
+	}
+}
+
+func TestStoreKeepsDefaultsOnInvalidTimeoutOrWorkspaceUpdate(t *testing.T) {
+	for key, value := range map[string]string{
+		"default-timeout-minutes":            "-1",
+		"default-task-run-workspace-binding": "[",
+	} {
+		t.Run(key, func(t *testing.T) {
+			valid := test.ConfigMapFromTestFile(t, "config-defaults")
+			store := config.NewStore(logtesting.TestLogger(t))
+			store.OnConfigChanged(valid)
+			want := store.Load().Defaults.DeepCopy()
+			invalid := valid.DeepCopy()
+			invalid.Data[key] = value
+
+			store.OnConfigChanged(invalid)
+
+			if d := cmp.Diff(want, store.Load().Defaults); d != "" {
+				t.Errorf("invalid update changed defaults (-want +got):\n%s", d)
+			}
+		})
+	}
+}
+
+func TestConfigDeepCopy(t *testing.T) {
+	if got := (*config.Config)(nil).DeepCopy(); got != nil {
+		t.Fatalf("nil.DeepCopy() = %#v, want nil", got)
+	}
+	if d := cmp.Diff(&config.Config{}, (&config.Config{}).DeepCopy()); d != "" {
+		t.Errorf("empty DeepCopy() mismatch (-want +got):\n%s", d)
+	}
+
+	original := config.FromContextOrDefaults(t.Context())
+	got := original.DeepCopy()
+	if d := cmp.Diff(original, got); d != "" {
+		t.Errorf("DeepCopy() mismatch (-want +got):\n%s", d)
+	}
+	if original.Defaults == got.Defaults ||
+		original.FeatureFlags == got.FeatureFlags ||
+		original.Metrics == got.Metrics ||
+		original.SpireConfig == got.SpireConfig ||
+		original.Events == got.Events ||
+		original.Tracing == got.Tracing ||
+		original.WaitExponentialBackoff == got.WaitExponentialBackoff ||
+		original.ArtifactStorage == got.ArtifactStorage {
+		t.Error("DeepCopy() retained a nested config pointer")
 	}
 }
